@@ -127,7 +127,7 @@ namespace WhatILeftBehind.Editor
             trailSO.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static bool EnsureTagExists(string tagName)
+        internal static bool EnsureTagExists(string tagName)
         {
             foreach (string existingTag in UnityEditorInternal.InternalEditorUtility.tags)
             {
