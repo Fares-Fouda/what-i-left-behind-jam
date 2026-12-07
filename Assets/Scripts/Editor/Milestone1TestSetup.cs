@@ -11,10 +11,10 @@ namespace WhatILeftBehind.Editor
     /// </summary>
     public static class Milestone1TestSetup
     {
-        private const string SquareSpritePath =
+        internal const string SquareSpritePath =
             "Packages/com.unity.2d.sprite/Editor/ObjectMenuCreation/DefaultAssets/Textures/v2/Square.png";
 
-        private const string GroundLayerName = "Ground";
+        internal const string GroundLayerName = "Ground";
 
         [MenuItem("Tools/What I Left Behind/Setup Milestone 1 Test")]
         public static void SetupTestScene()
@@ -117,7 +117,7 @@ namespace WhatILeftBehind.Editor
             Debug.Log("Milestone 1 test scene setup complete! Press Play (▶) to test A/D or Arrow keys to move and Space/W/Up to jump.");
         }
 
-        private static GameObject CreateOrGetSquare(
+        internal static GameObject CreateOrGetSquare(
             string objectName,
             Vector3 position,
             Vector3 scale,
@@ -152,7 +152,7 @@ namespace WhatILeftBehind.Editor
             return go;
         }
 
-        private static void EnsureBoxCollider2D(GameObject go, Sprite sprite)
+        internal static void EnsureBoxCollider2D(GameObject go, Sprite sprite)
         {
             BoxCollider2D box = go.GetComponent<BoxCollider2D>();
             if (box == null)
@@ -163,7 +163,7 @@ namespace WhatILeftBehind.Editor
             box.size = sprite.rect.size / sprite.pixelsPerUnit;
         }
 
-        private static int EnsureLayerExists(string layerName)
+        internal static int EnsureLayerExists(string layerName)
         {
             int existing = LayerMask.NameToLayer(layerName);
             if (existing >= 0)
