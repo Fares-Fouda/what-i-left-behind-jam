@@ -13,22 +13,31 @@ namespace WhatILeftBehind
         {
             public readonly Vector2 Position;
             public readonly bool FlipX;
+            public readonly bool IsRunning;
+            public readonly bool IsGrounded;
+            public readonly float YVelocity;
 
-            public GhostFrame(Vector2 position, bool flipX)
+            public GhostFrame(Vector2 position, bool flipX, bool isRunning, bool isGrounded, float yVelocity)
             {
                 Position = position;
                 FlipX = flipX;
+                IsRunning = isRunning;
+                IsGrounded = isGrounded;
+                YVelocity = yVelocity;
             }
         }
 
         [Header("Player Source")]
         [SerializeField] private Transform playerTransform;
         [SerializeField] private SpriteRenderer playerSpriteRenderer;
+        [SerializeField] private PlayerController2D playerController;
 
         [Header("Ghost Target")]
         [SerializeField] private GameObject ghostObject;
         [SerializeField] private SpriteRenderer ghostSpriteRenderer;
         [SerializeField] private Rigidbody2D ghostRigidbody;
+        [SerializeField] private Animator ghostAnimator;
+        [SerializeField] private TrailRenderer ghostTrailRenderer;
 
         [Header("Trail Settings")]
         [SerializeField, Min(0.1f)] private float delaySeconds = 4.0f;
@@ -53,7 +62,11 @@ namespace WhatILeftBehind
             }
 
             bool currentFlipX = playerSpriteRenderer != null && playerSpriteRenderer.flipX;
-            _frameQueue.Enqueue(new GhostFrame(playerTransform.position, currentFlipX));
+            bool isRunning = playerController != null && playerController.IsRunning;
+            bool isGrounded = playerController == null || playerController.IsGrounded;
+            float yVelocity = playerController != null ? playerController.YVelocity : 0f;
+
+            _frameQueue.Enqueue(new GhostFrame(playerTransform.position, currentFlipX, isRunning, isGrounded, yVelocity));
 
             int requiredFrames = Mathf.Max(1, Mathf.RoundToInt(delaySeconds / Time.fixedDeltaTime));
             if (_frameQueue.Count <= requiredFrames)
@@ -72,6 +85,11 @@ namespace WhatILeftBehind
         {
             _frameQueue.Clear();
             _isGhostActive = false;
+            if (ghostTrailRenderer != null)
+            {
+                ghostTrailRenderer.Clear();
+            }
+
             SetGhostVisible(false);
         }
 
@@ -80,6 +98,11 @@ namespace WhatILeftBehind
             if (playerTransform == null)
             {
                 playerTransform = transform;
+            }
+
+            if (playerController == null && playerTransform != null)
+            {
+                playerController = playerTransform.GetComponent<PlayerController2D>();
             }
 
             if (playerSpriteRenderer == null && playerTransform != null)
@@ -111,6 +134,16 @@ namespace WhatILeftBehind
                 ghostRigidbody = ghostObject.GetComponent<Rigidbody2D>();
             }
 
+            if (ghostAnimator == null)
+            {
+                ghostAnimator = ghostObject.GetComponentInChildren<Animator>(true);
+            }
+
+            if (ghostTrailRenderer == null)
+            {
+                ghostTrailRenderer = ghostObject.GetComponentInChildren<TrailRenderer>(true);
+            }
+
             _isInitialized = true;
         }
 
@@ -120,6 +153,11 @@ namespace WhatILeftBehind
             {
                 // Position the Ghost before enabling it so it does not sweep through triggers on spawn.
                 SnapGhostPosition(frame.Position);
+                if (ghostTrailRenderer != null)
+                {
+                    ghostTrailRenderer.Clear();
+                }
+
                 _isGhostActive = true;
                 SetGhostVisible(true);
             }
@@ -132,6 +170,8 @@ namespace WhatILeftBehind
             {
                 ghostSpriteRenderer.flipX = frame.FlipX;
             }
+
+            PlayerController2D.ApplyAnimatorParameters(ghostAnimator, frame.IsRunning, frame.IsGrounded, frame.YVelocity);
         }
 
         private void SnapGhostPosition(Vector2 position)

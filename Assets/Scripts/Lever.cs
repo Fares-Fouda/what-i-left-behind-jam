@@ -44,5 +44,14 @@ namespace WhatILeftBehind
             _lastToggleTime = Time.time;
             SetActiveState(!IsActive);
         }
+
+        protected override void UpdateVisual()
+        {
+            base.UpdateVisual();
+            if (targetRenderer != null)
+            {
+                targetRenderer.flipX = IsActive;
+            }
+        }
     }
 }

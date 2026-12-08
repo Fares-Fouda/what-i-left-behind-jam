@@ -3,51 +3,90 @@ using UnityEngine;
 namespace WhatILeftBehind
 {
     /// <summary>
-    /// Reusable controller that activates or deactivates a target GameObject
-    /// (such as a gate, bridge, or trap) based on required switches.
+    /// Controls a barrier, gate, or prop's colliders and renderers based on required switches,
+    /// with an option to remain unlocked permanently once triggered.
     /// </summary>
     public class SwitchControlledObject : MonoBehaviour
     {
         [Header("Activation")]
         [SerializeField] private Activatable[] requiredSwitches;
         [SerializeField] private bool requireAll = true;
+        [SerializeField] private bool stayOpenOnceUnlocked = true;
 
         [Header("Target")]
         [SerializeField] private GameObject targetObject;
-        [SerializeField] private bool activeWhenMet = true;
 
-        private bool _warnedInvalidTarget;
+        public bool IsUnlocked { get; private set; }
+
+        private Collider2D[] _targetColliders;
+        private SpriteRenderer[] _targetRenderers;
+        private bool isPermanentlyUnlocked = false;
 
         private void Awake()
         {
-            if (targetObject == null || targetObject == gameObject)
-            {
-                Debug.LogWarning($"{nameof(SwitchControlledObject)} on '{name}' should target a separate child or sibling GameObject.", this);
-                _warnedInvalidTarget = true;
-                return;
-            }
+            GameObject target = targetObject != null ? targetObject : gameObject;
+            _targetColliders = target.GetComponentsInChildren<Collider2D>(true);
+            _targetRenderers = target.GetComponentsInChildren<SpriteRenderer>(true);
 
-            ApplyState();
+            ApplyUnlockedState(EvaluateUnlockedState(), forceUpdate: true);
         }
 
         private void Update()
         {
-            if (_warnedInvalidTarget || targetObject == null)
+            if (stayOpenOnceUnlocked && isPermanentlyUnlocked)
             {
                 return;
             }
 
-            ApplyState();
+            ApplyUnlockedState(EvaluateUnlockedState(), forceUpdate: false);
         }
 
-        private void ApplyState()
+        private bool EvaluateUnlockedState()
         {
-            bool conditionsMet = Activatable.AreRequirementsMet(requiredSwitches, requireAll);
-            bool desiredActive = conditionsMet ? activeWhenMet : !activeWhenMet;
-
-            if (targetObject.activeSelf != desiredActive)
+            if (stayOpenOnceUnlocked && isPermanentlyUnlocked)
             {
-                targetObject.SetActive(desiredActive);
+                return true;
+            }
+
+            bool unlocked = Activatable.AreRequirementsMet(requiredSwitches, requireAll);
+            if (unlocked && stayOpenOnceUnlocked)
+            {
+                isPermanentlyUnlocked = true;
+            }
+
+            return unlocked;
+        }
+
+        private void ApplyUnlockedState(bool unlocked, bool forceUpdate)
+        {
+            if (!forceUpdate && IsUnlocked == unlocked)
+            {
+                return;
+            }
+
+            IsUnlocked = unlocked;
+            bool visibleAndSolid = !unlocked;
+
+            if (_targetColliders != null)
+            {
+                for (int i = 0; i < _targetColliders.Length; i++)
+                {
+                    if (_targetColliders[i] != null)
+                    {
+                        _targetColliders[i].enabled = visibleAndSolid;
+                    }
+                }
+            }
+
+            if (_targetRenderers != null)
+            {
+                for (int i = 0; i < _targetRenderers.Length; i++)
+                {
+                    if (_targetRenderers[i] != null)
+                    {
+                        _targetRenderers[i].enabled = visibleAndSolid;
+                    }
+                }
             }
         }
     }

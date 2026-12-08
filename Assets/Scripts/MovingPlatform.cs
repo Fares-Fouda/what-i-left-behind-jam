@@ -6,6 +6,7 @@ namespace WhatILeftBehind
     /// Moves between pointA and pointB in FixedUpdate while its required switches are met,
     /// carrying the Player Rigidbody2D by each step's delta when standing on top.
     /// </summary>
+    [DefaultExecutionOrder(-10)]
     [RequireComponent(typeof(Collider2D))]
     public class MovingPlatform : MonoBehaviour
     {
@@ -23,10 +24,18 @@ namespace WhatILeftBehind
         private Vector2 _targetPosition;
         private Rigidbody2D _standingPlayerRb;
 
+        public Vector2 CurrentVelocity { get; private set; }
+
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
             _platformCollider = GetComponent<Collider2D>();
+
+            if (_rb != null)
+            {
+                _rb.bodyType = RigidbodyType2D.Kinematic;
+                _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            }
 
             if (pointB != null)
             {
@@ -46,21 +55,24 @@ namespace WhatILeftBehind
         {
             if (pointA == null || pointB == null)
             {
+                CurrentVelocity = Vector2.zero;
                 return;
             }
 
             if (!Activatable.AreRequirementsMet(requiredSwitches, requireAll))
             {
+                CurrentVelocity = Vector2.zero;
                 return;
             }
 
             Vector2 currentPosition = _rb != null ? _rb.position : (Vector2)transform.position;
             Vector2 nextPosition = Vector2.MoveTowards(currentPosition, _targetPosition, moveSpeed * Time.fixedDeltaTime);
             Vector2 delta = nextPosition - currentPosition;
+            CurrentVelocity = Time.fixedDeltaTime > 0f ? delta / Time.fixedDeltaTime : Vector2.zero;
 
             if (_rb != null)
             {
-                _rb.position = nextPosition;
+                _rb.MovePosition(nextPosition);
             }
             else
             {
@@ -69,7 +81,18 @@ namespace WhatILeftBehind
 
             if (_standingPlayerRb != null)
             {
-                _standingPlayerRb.position += delta;
+                // PlayerController2D matches CurrentVelocity.x directly; only carry downward descent so we never double-carry.
+                if (_standingPlayerRb.GetComponent<PlayerController2D>() != null)
+                {
+                    if (delta.y < 0f)
+                    {
+                        _standingPlayerRb.position += new Vector2(0f, delta.y);
+                    }
+                }
+                else
+                {
+                    _standingPlayerRb.position += new Vector2(delta.x, delta.y < 0f ? delta.y : 0f);
+                }
             }
 
             if (Vector2.Distance(nextPosition, _targetPosition) <= 0.001f)

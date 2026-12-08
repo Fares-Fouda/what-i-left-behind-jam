@@ -1,0 +1,1107 @@
+fileFormatVersion: 2
+guid: a2ae2507552674844941cbcfb0d24bb0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3270548160013172637
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_0
+  - first:
+      213: -5884921670130382143
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_1
+  - first:
+      213: 1067392026907372538
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_2
+  - first:
+      213: 4765928412407908798
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_3
+  - first:
+      213: -2710837917868630243
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_4
+  - first:
+      213: -682330067822030218
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_5
+  - first:
+      213: -5276044942110200183
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_6
+  - first:
+      213: 5245393659202068711
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_7
+  - first:
+      213: -6499737450655395360
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_8
+  - first:
+      213: -2581615053799539174
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_9
+  - first:
+      213: -4163512253943382366
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_10
+  - first:
+      213: -2261156783730651292
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_11
+  - first:
+      213: 7976093767683989740
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_12
+  - first:
+      213: 1489375187740204776
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_13
+  - first:
+      213: 8952556039522668872
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_14
+  - first:
+      213: 5182356119715285502
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_15
+  - first:
+      213: 1193918971555529102
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_16
+  - first:
+      213: 6825653819833819561
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_17
+  - first:
+      213: -1229863741051777018
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_18
+  - first:
+      213: 4361709032397227801
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_19
+  - first:
+      213: -8547905024804676797
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_20
+  - first:
+      213: -8182934826881033814
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_21
+  - first:
+      213: -8521483772181117133
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_22
+  - first:
+      213: -6260022143571155616
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_23
+  - first:
+      213: 5769521177816236070
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_24
+  - first:
+      213: -799712002605996931
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_25
+  - first:
+      213: -4288334481434363601
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_26
+  - first:
+      213: -7461187876322777426
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_27
+  - first:
+      213: 8217252501578214917
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_28
+  - first:
+      213: 3124047406750270795
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_29
+  - first:
+      213: 2071657821827875507
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_30
+  - first:
+      213: -3004143798788688426
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_31
+  - first:
+      213: -4255089420282097231
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_32
+  - first:
+      213: -5334609904182873606
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_33
+  - first:
+      213: 8656584558741799971
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_34
+  - first:
+      213: -4780613688908544261
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_35
+  - first:
+      213: -796889586612932367
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_36
+  - first:
+      213: 2921197767949791403
+    second: Glowing_Blue_Soul_Flame_Pixel_Art_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1096
+        height: 1206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3608b9dc6cdac92d0800000000000000
+      internalID: -3270548160013172637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_1
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1080
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca41e0bbee845ea0800000000000000
+      internalID: -5884921670130382143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_2
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1080
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afbe5e7a46320de00800000000000000
+      internalID: 1067392026907372538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_3
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 1096
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9c38ed3aaf32240800000000000000
+      internalID: 4765928412407908798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_4
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 1060
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1fd7cdb64b216ad0800000000000000
+      internalID: -2710837917868630243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_5
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 1023
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67256ef1b60e786f0800000000000000
+      internalID: -682330067822030218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_6
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 1026
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e668e2419b7c6b0800000000000000
+      internalID: -5276044942110200183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_7
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 959
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e063d3edb16bc840800000000000000
+      internalID: 5245393659202068711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_8
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 43
+        width: 216
+        height: 937
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1d168c93b4cc5a0800000000000000
+      internalID: -6499737450655395360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_9
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 952
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e3a7b59c24c2cd0800000000000000
+      internalID: -2581615053799539174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_10
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 555
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aef7bd0aab3836c0800000000000000
+      internalID: -4163512253943382366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_11
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 553
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f0544a2e1ce90e0800000000000000
+      internalID: -2261156783730651292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_12
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 563
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0e206c507c0be60800000000000000
+      internalID: 7976093767683989740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_13
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 539
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee198a97d25ba410800000000000000
+      internalID: 1489375187740204776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_14
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 539
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841d687094edd3c70800000000000000
+      internalID: 8952556039522668872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_15
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 471
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9833ffe6d6be740800000000000000
+      internalID: 5182356119715285502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_16
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 477
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81ca2e9af6a19010800000000000000
+      internalID: 1193918971555529102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_17
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 473
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1abfa3cf799be50800000000000000
+      internalID: 6825653819833819561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_18
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 472
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600d9709175aeeee0800000000000000
+      internalID: -1229863741051777018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_19
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 453
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91746a17147e78c30800000000000000
+      internalID: 4361709032397227801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_20
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 468
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b9dbe2badbf5980800000000000000
+      internalID: -8547905024804676797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_21
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 422
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa955974120607e80800000000000000
+      internalID: -8182934826881033814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_22
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 434
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33783ef68ab9db980800000000000000
+      internalID: -8521483772181117133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_23
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 421
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 065ac56070fef19a0800000000000000
+      internalID: -6260022143571155616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_24
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 372
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62084d761f4711050800000000000000
+      internalID: 5769521177816236070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_25
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 369
+        width: 38
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d74ad02bb2ad6e4f0800000000000000
+      internalID: -799712002605996931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_26
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 395
+        width: 25
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29bb0c7286cc74c0800000000000000
+      internalID: -4288334481434363601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_27
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 321
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea664555829847890800000000000000
+      internalID: -7461187876322777426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_28
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 271
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e62420d9b890270800000000000000
+      internalID: 8217252501578214917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_29
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 259
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4584d48098da5b20800000000000000
+      internalID: 3124047406750270795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_30
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 253
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b2c53610d100cc10800000000000000
+      internalID: 2071657821827875507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_31
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 195
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5f103b1232f46d0800000000000000
+      internalID: -3004143798788688426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_32
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 201
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1109877b2e2f4c0800000000000000
+      internalID: -4255089420282097231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_33
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 176
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af136ed5e88a7f5b0800000000000000
+      internalID: -5334609904182873606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_34
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 127
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 324cfe7aacd522870800000000000000
+      internalID: 8656584558741799971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_35
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 43
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf68c30cd29d7adb0800000000000000
+      internalID: -4780613688908544261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_36
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 67
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f07ab0a421e0f4f0800000000000000
+      internalID: -796889586612932367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing_Blue_Soul_Flame_Pixel_Art_37
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 55
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0bf4d84ed2a8820800000000000000
+      internalID: 2921197767949791403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glowing_Blue_Soul_Flame_Pixel_Art_0: -3270548160013172637
+      Glowing_Blue_Soul_Flame_Pixel_Art_1: -5884921670130382143
+      Glowing_Blue_Soul_Flame_Pixel_Art_10: -4163512253943382366
+      Glowing_Blue_Soul_Flame_Pixel_Art_11: -2261156783730651292
+      Glowing_Blue_Soul_Flame_Pixel_Art_12: 7976093767683989740
+      Glowing_Blue_Soul_Flame_Pixel_Art_13: 1489375187740204776
+      Glowing_Blue_Soul_Flame_Pixel_Art_14: 8952556039522668872
+      Glowing_Blue_Soul_Flame_Pixel_Art_15: 5182356119715285502
+      Glowing_Blue_Soul_Flame_Pixel_Art_16: 1193918971555529102
+      Glowing_Blue_Soul_Flame_Pixel_Art_17: 6825653819833819561
+      Glowing_Blue_Soul_Flame_Pixel_Art_18: -1229863741051777018
+      Glowing_Blue_Soul_Flame_Pixel_Art_19: 4361709032397227801
+      Glowing_Blue_Soul_Flame_Pixel_Art_2: 1067392026907372538
+      Glowing_Blue_Soul_Flame_Pixel_Art_20: -8547905024804676797
+      Glowing_Blue_Soul_Flame_Pixel_Art_21: -8182934826881033814
+      Glowing_Blue_Soul_Flame_Pixel_Art_22: -8521483772181117133
+      Glowing_Blue_Soul_Flame_Pixel_Art_23: -6260022143571155616
+      Glowing_Blue_Soul_Flame_Pixel_Art_24: 5769521177816236070
+      Glowing_Blue_Soul_Flame_Pixel_Art_25: -799712002605996931
+      Glowing_Blue_Soul_Flame_Pixel_Art_26: -4288334481434363601
+      Glowing_Blue_Soul_Flame_Pixel_Art_27: -7461187876322777426
+      Glowing_Blue_Soul_Flame_Pixel_Art_28: 8217252501578214917
+      Glowing_Blue_Soul_Flame_Pixel_Art_29: 3124047406750270795
+      Glowing_Blue_Soul_Flame_Pixel_Art_3: 4765928412407908798
+      Glowing_Blue_Soul_Flame_Pixel_Art_30: 2071657821827875507
+      Glowing_Blue_Soul_Flame_Pixel_Art_31: -3004143798788688426
+      Glowing_Blue_Soul_Flame_Pixel_Art_32: -4255089420282097231
+      Glowing_Blue_Soul_Flame_Pixel_Art_33: -5334609904182873606
+      Glowing_Blue_Soul_Flame_Pixel_Art_34: 8656584558741799971
+      Glowing_Blue_Soul_Flame_Pixel_Art_35: -4780613688908544261
+      Glowing_Blue_Soul_Flame_Pixel_Art_36: -796889586612932367
+      Glowing_Blue_Soul_Flame_Pixel_Art_37: 2921197767949791403
+      Glowing_Blue_Soul_Flame_Pixel_Art_4: -2710837917868630243
+      Glowing_Blue_Soul_Flame_Pixel_Art_5: -682330067822030218
+      Glowing_Blue_Soul_Flame_Pixel_Art_6: -5276044942110200183
+      Glowing_Blue_Soul_Flame_Pixel_Art_7: 5245393659202068711
+      Glowing_Blue_Soul_Flame_Pixel_Art_8: -6499737450655395360
+      Glowing_Blue_Soul_Flame_Pixel_Art_9: -2581615053799539174
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

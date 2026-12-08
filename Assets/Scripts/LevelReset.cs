@@ -13,6 +13,12 @@ namespace WhatILeftBehind
         [SerializeField] private float fallDeathY = -10f;
 
         private bool _isReloading;
+        private bool _inputLocked;
+
+        public void SetInputLocked(bool locked)
+        {
+            _inputLocked = locked;
+        }
 
         private void Awake()
         {
@@ -28,7 +34,7 @@ namespace WhatILeftBehind
 
         private void Update()
         {
-            if (_isReloading)
+            if (_isReloading || _inputLocked)
             {
                 return;
             }
@@ -54,6 +60,7 @@ namespace WhatILeftBehind
             }
 
             _isReloading = true;
+            GameSessionStats.RecordRestart();
 
             Scene activeScene = SceneManager.GetActiveScene();
             if (activeScene.buildIndex >= 0)
