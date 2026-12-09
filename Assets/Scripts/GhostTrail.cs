@@ -16,14 +16,18 @@ namespace WhatILeftBehind
             public readonly bool IsRunning;
             public readonly bool IsGrounded;
             public readonly float YVelocity;
+            public readonly bool Jumped;
+            public readonly bool Pogoed;
 
-            public GhostFrame(Vector2 position, bool flipX, bool isRunning, bool isGrounded, float yVelocity)
+            public GhostFrame(Vector2 position, bool flipX, bool isRunning, bool isGrounded, float yVelocity, bool jumped, bool pogoed)
             {
                 Position = position;
                 FlipX = flipX;
                 IsRunning = isRunning;
                 IsGrounded = isGrounded;
                 YVelocity = yVelocity;
+                Jumped = jumped;
+                Pogoed = pogoed;
             }
         }
 
@@ -42,11 +46,20 @@ namespace WhatILeftBehind
         [Header("Trail Settings")]
         [SerializeField, Min(0.1f)] private float delaySeconds = 4.0f;
 
+        [Header("Phantom Step VFX")]
+        [SerializeField] private PhantomStepVFX phantomStepPrefab;
+        [SerializeField] private float ghostBootOffsetY = 0.56f;
+        [SerializeField] private float groundCheckRadius = 0.24f;
+        [SerializeField] private LayerMask groundLayer;
+
         private readonly Queue<GhostFrame> _frameQueue = new Queue<GhostFrame>();
         private SpriteRenderer[] _ghostRenderers;
         private Collider2D[] _ghostColliders;
         private bool _isGhostActive;
         private bool _isInitialized;
+        private int _lastRecordedJumpCount;
+        private bool _hasLastJumpCount;
+        private int _lastRecordedPogoCount;
 
         private void Awake()
         {
@@ -66,7 +79,28 @@ namespace WhatILeftBehind
             bool isGrounded = playerController == null || playerController.IsGrounded;
             float yVelocity = playerController != null ? playerController.YVelocity : 0f;
 
-            _frameQueue.Enqueue(new GhostFrame(playerTransform.position, currentFlipX, isRunning, isGrounded, yVelocity));
+            bool jumpedThisStep = false;
+            bool pogoedThisStep = false;
+            if (playerController != null)
+            {
+                int currentJumpCount = playerController.JumpCount;
+                if (_hasLastJumpCount && currentJumpCount != _lastRecordedJumpCount)
+                {
+                    jumpedThisStep = true;
+                }
+
+                int currentPogoCount = playerController.PogoCount;
+                if (_hasLastJumpCount && currentPogoCount != _lastRecordedPogoCount)
+                {
+                    pogoedThisStep = true;
+                }
+
+                _lastRecordedJumpCount = currentJumpCount;
+                _lastRecordedPogoCount = currentPogoCount;
+                _hasLastJumpCount = true;
+            }
+
+            _frameQueue.Enqueue(new GhostFrame(playerTransform.position, currentFlipX, isRunning, isGrounded, yVelocity, jumpedThisStep, pogoedThisStep));
 
             int requiredFrames = Mathf.Max(1, Mathf.RoundToInt(delaySeconds / Time.fixedDeltaTime));
             if (_frameQueue.Count <= requiredFrames)
@@ -85,6 +119,9 @@ namespace WhatILeftBehind
         {
             _frameQueue.Clear();
             _isGhostActive = false;
+            _hasLastJumpCount = false;
+            _lastRecordedJumpCount = playerController != null ? playerController.JumpCount : 0;
+            _lastRecordedPogoCount = playerController != null ? playerController.PogoCount : 0;
             if (ghostTrailRenderer != null)
             {
                 ghostTrailRenderer.Clear();
@@ -172,6 +209,59 @@ namespace WhatILeftBehind
             }
 
             PlayerController2D.ApplyAnimatorParameters(ghostAnimator, frame.IsRunning, frame.IsGrounded, frame.YVelocity);
+
+            if (frame.Jumped)
+            {
+                SpawnPhantomStep(frame.Position);
+            }
+
+            if (frame.Pogoed)
+            {
+                SpawnGhostDownSlash(frame.Position);
+            }
+        }
+
+        private void SpawnGhostDownSlash(Vector2 ghostCenterPos)
+        {
+            DownSlashVFX prefab = Resources.Load<DownSlashVFX>("DownSlashVFX");
+            if (prefab == null)
+            {
+                return;
+            }
+
+            Vector3 pos = new Vector3(ghostCenterPos.x, ghostCenterPos.y - ghostBootOffsetY - 0.28f, 0f);
+            DownSlashVFX vfx = Instantiate(prefab, pos, Quaternion.identity);
+            vfx.Initialize(0.85f);
+        }
+
+        private void SpawnPhantomStep(Vector2 ghostCenterPos)
+        {
+            PhantomStepVFX prefab = phantomStepPrefab;
+            if (prefab == null)
+            {
+                prefab = Resources.Load<PhantomStepVFX>("PhantomStepVFX");
+            }
+
+            if (prefab == null)
+            {
+                return;
+            }
+
+            Vector3 bootPos = new Vector3(ghostCenterPos.x, ghostCenterPos.y - ghostBootOffsetY, 0f);
+            int mask = groundLayer.value != 0 ? groundLayer.value : LayerMask.GetMask("Ground");
+            bool hasGround = Physics2D.OverlapCircle(bootPos, groundCheckRadius, mask) != null;
+
+            PhantomStepVFX vfx = Instantiate(prefab, bootPos, Quaternion.identity);
+            if (!hasGround)
+            {
+                // Emphasize mid-air / vanished-platform jumps with a larger, brighter arcane ripple.
+                vfx.Initialize(1.25f, 0.95f, 8);
+            }
+            else
+            {
+                // Subtle foothold ripple on normal grounded Ghost jumps.
+                vfx.Initialize(0.78f, 0.62f, 6);
+            }
         }
 
         private void SnapGhostPosition(Vector2 position)

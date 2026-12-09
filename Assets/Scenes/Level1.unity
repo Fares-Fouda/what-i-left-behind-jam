@@ -3542,7 +3542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WhatILeftBehind.StarRatingRules
   levelId: Level1
   levelDisplayName: 'Level 1: The First Echo'
-  parTimeSeconds: 20
+  parTimeSeconds: 6
   maxRestartsForBonus: 0
 --- !u!1 &1968657667
 GameObject:

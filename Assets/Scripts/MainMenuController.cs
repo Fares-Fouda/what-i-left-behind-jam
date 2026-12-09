@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -11,7 +12,9 @@ namespace WhatILeftBehind
     public class MainMenuController : MonoBehaviour
     {
         private const string VolumePrefKey = "MasterVolume";
-        private static readonly string[] KnownLevelIds = { "Level1", "Level2", "Level3", "Level4" };
+        private const string MusicVolumePrefKey = "MusicVolume";
+        private const string SfxVolumePrefKey = "SFXVolume";
+        private static readonly string[] KnownLevelIds = { "Level1", "Level2", "Level3", "Level4", "Level5", "Level6" };
 
         [Header("Menu Buttons")]
         [SerializeField] private Button playButton;
@@ -27,21 +30,48 @@ namespace WhatILeftBehind
         [SerializeField] private Button settingsCloseButton;
         [SerializeField] private Slider volumeSlider;
         [SerializeField] private TMP_Text volumeValueText;
+        [SerializeField] private Slider musicVolumeSlider;
+        [SerializeField] private TMP_Text musicVolumeValueText;
+        [SerializeField] private Slider sfxVolumeSlider;
+        [SerializeField] private TMP_Text sfxVolumeValueText;
         [SerializeField] private Button resetStarsButton;
         [SerializeField] private TMP_Text resetFeedbackText;
 
         private void Start()
         {
-            float savedVolume = PlayerPrefs.GetFloat(VolumePrefKey, 1f);
-            AudioListener.volume = savedVolume;
+            AudioManager.EnsureInstance();
+            AudioListener.volume = 1f;
 
-            if (volumeSlider != null)
+            float savedMusic = PlayerPrefs.GetFloat(MusicVolumePrefKey, 1f);
+            Slider activeMusicSlider = musicVolumeSlider != null ? musicVolumeSlider : volumeSlider;
+            TMP_Text activeMusicText = musicVolumeValueText != null ? musicVolumeValueText : volumeValueText;
+            if (activeMusicSlider != null)
             {
-                volumeSlider.SetValueWithoutNotify(savedVolume);
-                volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
+                activeMusicSlider.minValue = 0f;
+                activeMusicSlider.maxValue = 1f;
+                activeMusicSlider.SetValueWithoutNotify(savedMusic);
+                activeMusicSlider.onValueChanged.RemoveListener(OnMusicVolumeChanged);
+                activeMusicSlider.onValueChanged.AddListener(OnMusicVolumeChanged);
             }
 
-            UpdateVolumeLabel(savedVolume);
+            UpdatePercentLabel(activeMusicText, savedMusic);
+
+            float savedSfx = PlayerPrefs.GetFloat(SfxVolumePrefKey, 1f);
+            if (sfxVolumeSlider != null)
+            {
+                sfxVolumeSlider.minValue = 0f;
+                sfxVolumeSlider.maxValue = 1f;
+                sfxVolumeSlider.SetValueWithoutNotify(savedSfx);
+                sfxVolumeSlider.onValueChanged.RemoveListener(OnSfxVolumeChanged);
+                sfxVolumeSlider.onValueChanged.AddListener(OnSfxVolumeChanged);
+
+                if (sfxVolumeSlider.GetComponent<SfxSliderPreview>() == null)
+                {
+                    sfxVolumeSlider.gameObject.AddComponent<SfxSliderPreview>();
+                }
+            }
+
+            UpdatePercentLabel(sfxVolumeValueText, savedSfx);
 
             if (howToPlayPopup != null)
             {
@@ -96,6 +126,12 @@ namespace WhatILeftBehind
 
         public void OpenHowToPlay()
         {
+            MainMenuModals modals = FindAnyObjectByType<MainMenuModals>();
+            if (modals != null)
+            {
+                modals.CloseModals();
+            }
+
             if (settingsPopup != null)
             {
                 settingsPopup.SetActive(false);
@@ -109,6 +145,12 @@ namespace WhatILeftBehind
 
         public void OpenSettings()
         {
+            MainMenuModals modals = FindAnyObjectByType<MainMenuModals>();
+            if (modals != null)
+            {
+                modals.CloseModals();
+            }
+
             if (howToPlayPopup != null)
             {
                 howToPlayPopup.SetActive(false);
@@ -138,19 +180,46 @@ namespace WhatILeftBehind
             }
         }
 
-        private void OnVolumeChanged(float value)
+        private void OnMusicVolumeChanged(float value)
         {
-            AudioListener.volume = value;
-            PlayerPrefs.SetFloat(VolumePrefKey, value);
-            PlayerPrefs.Save();
-            UpdateVolumeLabel(value);
+            float clamped = Mathf.Clamp01(value);
+            AudioManager am = AudioManager.EnsureInstance();
+            if (am != null)
+            {
+                am.SetMusicVolume(clamped);
+            }
+            else
+            {
+                PlayerPrefs.SetFloat(MusicVolumePrefKey, clamped);
+                PlayerPrefs.Save();
+            }
+
+            TMP_Text activeMusicText = musicVolumeValueText != null ? musicVolumeValueText : volumeValueText;
+            UpdatePercentLabel(activeMusicText, clamped);
         }
 
-        private void UpdateVolumeLabel(float value)
+        private void OnSfxVolumeChanged(float value)
         {
-            if (volumeValueText != null)
+            float clamped = Mathf.Clamp01(value);
+            AudioManager am = AudioManager.EnsureInstance();
+            if (am != null)
             {
-                volumeValueText.text = Mathf.RoundToInt(value * 100f) + "%";
+                am.SetSFXVolume(clamped);
+            }
+            else
+            {
+                PlayerPrefs.SetFloat(SfxVolumePrefKey, clamped);
+                PlayerPrefs.Save();
+            }
+
+            UpdatePercentLabel(sfxVolumeValueText, clamped);
+        }
+
+        private static void UpdatePercentLabel(TMP_Text label, float value)
+        {
+            if (label != null)
+            {
+                label.text = Mathf.RoundToInt(Mathf.Clamp01(value) * 100f) + "%";
             }
         }
 
@@ -161,6 +230,14 @@ namespace WhatILeftBehind
             {
                 resetFeedbackText.text = "Saved stars cleared!";
             }
+        }
+    }
+
+    internal sealed class SfxSliderPreview : MonoBehaviour, IPointerUpHandler
+    {
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            AudioManager.PlaySwitch();
         }
     }
 }

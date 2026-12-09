@@ -52,6 +52,7 @@ MonoBehaviour:
   sfxDeath: {fileID: 8300000, guid: 74191d5ddd3ff174f83284a25096508a, type: 3}
   sfxSoulFlame: {fileID: 8300000, guid: ad05196bf746c764cb33066bd04066bc, type: 3}
   sfxSwitch: {fileID: 8300000, guid: b8fd5ffc9f88ab447ac8a18b6f9b92fa, type: 3}
+  sfxPogo: {fileID: 8300000, guid: 3839206c99566af4bb7df947771dbd84, type: 3}
   musicVolume: 0.45
   sfxVolume: 0.75
   musicSource: {fileID: 5515848981204429300}

@@ -223,6 +223,15 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
+  pogoUnlocked: 0
+  pogoBounceForce: 14.3
+  pogoCooldown: 0.22
+  pogoInvulnDuration: 0.16
+  pogoBufferDuration: 0.12
+  pogoBoxSize: {x: 1.25, y: 1.25}
+  pogoBoxCenterOffsetY: -0.52
+  downSlashPrefab: {fileID: 4546959679085750706, guid: 65533c843c01ef04ba36cfbe09a41b67, type: 3}
+  pogoSparkPrefab: {fileID: 2426282824277489325, guid: 600447a40cd1c6b42952e363619396bb, type: 3}
 --- !u!114 &227251527190952643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,6 +253,12 @@ MonoBehaviour:
   ghostAnimator: {fileID: 0}
   ghostTrailRenderer: {fileID: 0}
   delaySeconds: 4
+  phantomStepPrefab: {fileID: 2426282824277489325, guid: 600447a40cd1c6b42952e363619396bb, type: 3}
+  ghostBootOffsetY: 0.56
+  groundCheckRadius: 0.24
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &9012201696171085682
 GameObject:
   m_ObjectHideFlags: 0

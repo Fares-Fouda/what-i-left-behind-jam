@@ -9,7 +9,47 @@ namespace WhatILeftBehind
     /// </summary>
     public class AudioManager : MonoBehaviour
     {
+        private const string MusicVolumePrefKey = "MusicVolume";
+        private const string SfxVolumePrefKey = "SFXVolume";
+
         public static AudioManager Instance { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
+        public static AudioManager EnsureInstance()
+        {
+            if (Instance != null)
+            {
+                return Instance;
+            }
+
+            AudioManager existing = FindAnyObjectByType<AudioManager>();
+            if (existing != null)
+            {
+                Instance = existing;
+                return Instance;
+            }
+
+            GameObject prefab = Resources.Load<GameObject>("AudioManager");
+            if (prefab != null)
+            {
+                GameObject instanceGo = Instantiate(prefab);
+                instanceGo.name = "AudioManager";
+                if (Instance == null)
+                {
+                    Instance = instanceGo.GetComponent<AudioManager>();
+                }
+                return Instance;
+            }
+
+            GameObject fallback = new GameObject("AudioManager");
+            Instance = fallback.AddComponent<AudioManager>();
+            return Instance;
+        }
 
         [Header("Music Tracks")]
         [SerializeField] private AudioClip menuMusic;
@@ -20,6 +60,7 @@ namespace WhatILeftBehind
         [SerializeField] private AudioClip sfxDeath;
         [SerializeField] private AudioClip sfxSoulFlame;
         [SerializeField] private AudioClip sfxSwitch;
+        [SerializeField] private AudioClip sfxPogo;
 
         [Header("Mixer Volumes")]
         [SerializeField, Range(0f, 1f)] private float musicVolume = 0.45f;
@@ -35,27 +76,21 @@ namespace WhatILeftBehind
         public AudioClip SfxDeath => sfxDeath;
         public AudioClip SfxSoulFlame => sfxSoulFlame;
         public AudioClip SfxSwitch => sfxSwitch;
+        public AudioClip SfxPogo => sfxPogo;
         public AudioClip CurrentMusicClip => musicSource != null ? musicSource.clip : null;
         public bool IsMusicPlaying => musicSource != null && musicSource.isPlaying;
+        public float MusicVolumeNormalized => _musicVolumeMultiplier;
+        public float SfxVolumeNormalized => _sfxVolumeMultiplier;
+        public float EffectiveMusicVolume => _musicVolumeMultiplier * musicVolume;
+        public float EffectiveSfxVolume => _sfxVolumeMultiplier * sfxVolume;
+
+        private float _musicVolumeMultiplier = 1f;
+        private float _sfxVolumeMultiplier = 1f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
         {
-            if (Instance != null)
-            {
-                return;
-            }
-
-            GameObject prefab = Resources.Load<GameObject>("AudioManager");
-            if (prefab != null)
-            {
-                GameObject instanceGo = Instantiate(prefab);
-                instanceGo.name = "AudioManager";
-                return;
-            }
-
-            GameObject fallback = new GameObject("AudioManager");
-            fallback.AddComponent<AudioManager>();
+            EnsureInstance();
         }
 
         private void Awake()
@@ -68,6 +103,8 @@ namespace WhatILeftBehind
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            _musicVolumeMultiplier = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumePrefKey, 1f));
+            _sfxVolumeMultiplier = Mathf.Clamp01(PlayerPrefs.GetFloat(SfxVolumePrefKey, 1f));
             EnsureAudioSources();
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
@@ -124,9 +161,41 @@ namespace WhatILeftBehind
             }
 
             musicSource.clip = targetClip;
-            musicSource.volume = musicVolume;
+            musicSource.volume = _musicVolumeMultiplier * musicVolume;
             musicSource.loop = true;
             musicSource.Play();
+        }
+
+        /// <summary>
+        /// Sets normalized music volume (0..1), applies scaled volume immediately, and persists to PlayerPrefs.
+        /// </summary>
+        public void SetMusicVolume(float value)
+        {
+            _musicVolumeMultiplier = Mathf.Clamp01(value);
+            EnsureAudioSources();
+            if (musicSource != null)
+            {
+                musicSource.volume = _musicVolumeMultiplier * musicVolume;
+            }
+
+            PlayerPrefs.SetFloat(MusicVolumePrefKey, _musicVolumeMultiplier);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>
+        /// Sets normalized SFX volume (0..1), applies scaled volume immediately, and persists to PlayerPrefs.
+        /// </summary>
+        public void SetSFXVolume(float value)
+        {
+            _sfxVolumeMultiplier = Mathf.Clamp01(value);
+            EnsureAudioSources();
+            if (sfxSource != null)
+            {
+                sfxSource.volume = _sfxVolumeMultiplier * sfxVolume;
+            }
+
+            PlayerPrefs.SetFloat(SfxVolumePrefKey, _sfxVolumeMultiplier);
+            PlayerPrefs.Save();
         }
 
         public static void PlayJump()
@@ -161,6 +230,14 @@ namespace WhatILeftBehind
             }
         }
 
+        /// <summary>
+        /// Plays the downward slash + spring chime used by the Level 5 pogo ability.
+        /// </summary>
+        public void PlayPogo()
+        {
+            PlaySfx(sfxPogo);
+        }
+
         private void PlaySfx(AudioClip clip)
         {
             if (clip == null)
@@ -171,7 +248,7 @@ namespace WhatILeftBehind
             EnsureAudioSources();
             if (sfxSource != null)
             {
-                sfxSource.PlayOneShot(clip, sfxVolume);
+                sfxSource.PlayOneShot(clip, _sfxVolumeMultiplier * sfxVolume);
             }
         }
 
@@ -197,11 +274,11 @@ namespace WhatILeftBehind
 
             musicSource.loop = true;
             musicSource.playOnAwake = false;
-            musicSource.volume = musicVolume;
+            musicSource.volume = _musicVolumeMultiplier * musicVolume;
 
             sfxSource.loop = false;
             sfxSource.playOnAwake = false;
-            sfxSource.volume = sfxVolume;
+            sfxSource.volume = _sfxVolumeMultiplier * sfxVolume;
         }
     }
 }

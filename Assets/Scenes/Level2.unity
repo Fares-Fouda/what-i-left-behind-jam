@@ -1571,7 +1571,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WhatILeftBehind.StarRatingRules
   levelId: Level2
   levelDisplayName: 'Level 2: Clockwork Crossing'
-  parTimeSeconds: 40
+  parTimeSeconds: 8
   maxRestartsForBonus: 0
 --- !u!1 &837182006
 GameObject:

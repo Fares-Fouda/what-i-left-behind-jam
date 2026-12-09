@@ -7,6 +7,7 @@ namespace WhatILeftBehind
     /// <summary>
     /// Lethal trigger hazard that freezes the Player, plays optional Death animation,
     /// waits briefly, and restarts the level via LevelReset while ignoring Ghost actors.
+    /// A Player that just pogo-bounced off spikes is briefly invulnerable.
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
     public class HazardZone : MonoBehaviour
@@ -35,18 +36,34 @@ namespace WhatILeftBehind
 
         private void OnTriggerEnter2D(Collider2D other)
         {
+            TryKill(other);
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            TryKill(other);
+        }
+
+        private void TryKill(Collider2D other)
+        {
             if (_triggered || other == null || other.CompareTag("Ghost") || !other.CompareTag("Player"))
             {
                 return;
             }
-
-            _triggered = true;
 
             PlayerController2D pc = other.GetComponent<PlayerController2D>();
             if (pc == null)
             {
                 pc = other.GetComponentInParent<PlayerController2D>();
             }
+
+            // Successful pogo bounce off spikes: never kill on the same frames.
+            if (pc != null && pc.IsPogoInvulnerable)
+            {
+                return;
+            }
+
+            _triggered = true;
 
             if (pc != null)
             {

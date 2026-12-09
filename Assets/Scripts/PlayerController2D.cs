@@ -34,6 +34,17 @@ namespace WhatILeftBehind
         [SerializeField] private Vector2 groundCheckSize = new Vector2(0.55f, 0.18f);
         [SerializeField] private LayerMask groundLayer;
 
+        [Header("Pogo (unlocked in Level 5)")]
+        [SerializeField] public bool pogoUnlocked = false;
+        [SerializeField] private float pogoBounceForce = 14.3f;
+        [SerializeField] private float pogoCooldown = 0.22f;
+        [SerializeField] private float pogoInvulnDuration = 0.16f;
+        [SerializeField] private float pogoBufferDuration = 0.12f;
+        [SerializeField] private Vector2 pogoBoxSize = new Vector2(1.25f, 1.25f);
+        [SerializeField] private float pogoBoxCenterOffsetY = -0.52f;
+        [SerializeField] private DownSlashVFX downSlashPrefab;
+        [SerializeField] private PhantomStepVFX pogoSparkPrefab;
+
         private static readonly int IsRunningHash = Animator.StringToHash("isRunning");
         private static readonly int IsGroundedHash = Animator.StringToHash("isGrounded");
         private static readonly int YVelocityHash = Animator.StringToHash("yVelocity");
@@ -44,6 +55,10 @@ namespace WhatILeftBehind
         private Animator _animator;
 
         public bool isDead { get; private set; }
+        public int JumpCount { get; private set; }
+        public int PogoCount { get; private set; }
+        public int SlashCount { get; private set; }
+        public bool IsPogoInvulnerable => _pogoInvulnTimer > 0f;
         public bool IsGrounded => _isGrounded;
         public Vector2 PlatformVelocity => (_isGrounded && _currentPlatform != null) ? _currentPlatform.CurrentVelocity : Vector2.zero;
         public bool IsRunning => _controlsEnabled && (
@@ -64,6 +79,9 @@ namespace WhatILeftBehind
         private bool _controlsEnabled = true;
         private MovingPlatform _currentPlatform;
         private float _lastAppliedPlatformVelocityX;
+        private float _pogoBufferTimer;
+        private float _pogoCooldownTimer;
+        private float _pogoInvulnTimer;
 
         /// <summary>
         /// Programmatically queues a jump input (used by Play Mode tests).
@@ -166,7 +184,145 @@ namespace WhatILeftBehind
             ReadInput();
             UpdateTimers();
             UpdateSpriteFlip();
+            HandlePogoInput();
             ApplyAnimatorParameters(_animator, IsRunning, IsGrounded, YVelocity);
+        }
+
+        private void HandlePogoInput()
+        {
+            if (_pogoBufferTimer <= 0f || !pogoUnlocked || isDead || !_controlsEnabled || _isGrounded || _pogoCooldownTimer > 0f)
+            {
+                return;
+            }
+
+            if (HasSpikeUnderFeet() || _pogoBufferTimer <= Time.deltaTime)
+            {
+                _pogoBufferTimer = 0f;
+                TryPerformPogoSlash();
+            }
+        }
+
+        private bool HasSpikeUnderFeet()
+        {
+            Vector2 feet = groundCheck != null
+                ? (Vector2)groundCheck.position
+                : (Vector2)transform.position + new Vector2(0f, -0.56f);
+
+            Vector2 boxCenter = feet + new Vector2(0f, pogoBoxCenterOffsetY);
+            Collider2D[] hits = Physics2D.OverlapBoxAll(boxCenter, pogoBoxSize, 0f);
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider2D hit = hits[i];
+                if (hit != null && !hit.transform.IsChildOf(transform) && IsSpikeCollider(hit))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Performs a mid-air downward slash. Bounces the knight upward when it connects with spikes.
+        /// Returns true only when a spike bounce happened.
+        /// </summary>
+        public bool TryPerformPogoSlash()
+        {
+            if (!pogoUnlocked || isDead || !_controlsEnabled || _isGrounded || _pogoCooldownTimer > 0f)
+            {
+                return false;
+            }
+
+            _pogoCooldownTimer = pogoCooldown;
+            SlashCount++;
+
+            Vector2 feet = groundCheck != null
+                ? (Vector2)groundCheck.position
+                : (Vector2)transform.position + new Vector2(0f, -0.56f);
+
+            SpawnDownSlash(feet);
+
+            Vector2 boxCenter = feet + new Vector2(0f, pogoBoxCenterOffsetY);
+            Collider2D[] hits = Physics2D.OverlapBoxAll(boxCenter, pogoBoxSize, 0f);
+            Collider2D bestSpike = null;
+            float bestSqr = float.MaxValue;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider2D hit = hits[i];
+                if (hit == null || hit.transform.IsChildOf(transform) || !IsSpikeCollider(hit))
+                {
+                    continue;
+                }
+
+                float sqr = (hit.ClosestPoint(feet) - feet).sqrMagnitude;
+                if (sqr < bestSqr)
+                {
+                    bestSqr = sqr;
+                    bestSpike = hit;
+                }
+            }
+
+            if (bestSpike == null)
+            {
+                return false;
+            }
+
+            Vector2 contact = bestSpike.ClosestPoint(feet);
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, pogoBounceForce);
+            _pogoInvulnTimer = pogoInvulnDuration;
+            _isJumping = false;
+            _hasCutJump = false;
+            _coyoteTimer = 0f;
+            _jumpBufferTimer = 0f;
+            PogoCount++;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayPogo();
+            }
+
+            SpawnPogoSparks(contact);
+            return true;
+        }
+
+        private static bool IsSpikeCollider(Collider2D col)
+        {
+            return col.name.IndexOf("spike", System.StringComparison.OrdinalIgnoreCase) >= 0
+                || col.gameObject.tag == "Hazard";
+        }
+
+        private void SpawnDownSlash(Vector2 feet)
+        {
+            DownSlashVFX prefab = downSlashPrefab;
+            if (prefab == null)
+            {
+                prefab = Resources.Load<DownSlashVFX>("DownSlashVFX");
+            }
+
+            if (prefab == null)
+            {
+                return;
+            }
+
+            DownSlashVFX vfx = Instantiate(prefab, new Vector3(feet.x, feet.y - 0.28f, 0f), Quaternion.identity);
+            vfx.Initialize(1f);
+        }
+
+        private void SpawnPogoSparks(Vector2 contact)
+        {
+            PhantomStepVFX prefab = pogoSparkPrefab;
+            if (prefab == null)
+            {
+                prefab = Resources.Load<PhantomStepVFX>("PhantomStepVFX");
+            }
+
+            if (prefab == null)
+            {
+                return;
+            }
+
+            PhantomStepVFX vfx = Instantiate(prefab, new Vector3(contact.x, contact.y, 0f), Quaternion.identity);
+            vfx.Initialize(0.7f, 0.55f, 8);
         }
 
         /// <summary>
@@ -203,6 +359,7 @@ namespace WhatILeftBehind
             {
                 _moveInput = 0f;
                 _isJumpHeld = false;
+                _pogoBufferTimer = 0f;
                 return;
             }
 
@@ -211,6 +368,7 @@ namespace WhatILeftBehind
             {
                 _moveInput = 0f;
                 _isJumpHeld = false;
+                _pogoBufferTimer = 0f;
                 return;
             }
 
@@ -231,10 +389,37 @@ namespace WhatILeftBehind
                 || keyboard.spaceKey.isPressed
                 || keyboard.wKey.isPressed
                 || keyboard.upArrowKey.isPressed;
+
+            bool downHeld = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
+            bool attackPressed = keyboard.jKey.wasPressedThisFrame
+                || keyboard.kKey.wasPressedThisFrame
+                || keyboard.zKey.wasPressedThisFrame
+                || keyboard.xKey.wasPressedThisFrame
+                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+
+            if (pogoUnlocked && downHeld && attackPressed)
+            {
+                _pogoBufferTimer = pogoBufferDuration;
+            }
         }
 
         private void UpdateTimers()
         {
+            if (_pogoBufferTimer > 0f)
+            {
+                _pogoBufferTimer -= Time.deltaTime;
+            }
+
+            if (_pogoCooldownTimer > 0f)
+            {
+                _pogoCooldownTimer -= Time.deltaTime;
+            }
+
+            if (_pogoInvulnTimer > 0f)
+            {
+                _pogoInvulnTimer -= Time.deltaTime;
+            }
+
             if (_simulatedJumpHoldTimer > 0f)
             {
                 _simulatedJumpHoldTimer -= Time.deltaTime;
@@ -334,6 +519,7 @@ namespace WhatILeftBehind
             if (_jumpBufferTimer > 0f && (_isGrounded || _coyoteTimer > 0f) && _jumpCooldownTimer <= 0f)
             {
                 _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, jumpForce);
+                JumpCount++;
                 AudioManager.PlayJump();
                 _jumpBufferTimer = 0f;
                 _coyoteTimer = 0f;
