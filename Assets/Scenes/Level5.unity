@@ -4185,7 +4185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WhatILeftBehind.StarRatingRules
   levelId: Level5
   levelDisplayName: 'Level 5: Abyssal Leap'
-  parTimeSeconds: 22
+  parTimeSeconds: 10
   maxRestartsForBonus: 0
 --- !u!1 &1873546809
 GameObject:

@@ -65,14 +65,11 @@ Rules for AI: Only create/edit C# scripts in `Assets/Scripts/`. Drive scene, spr
 - Build Settings: `[0] MainMenu`, `[1] LevelSelect`, `[2] Level1`, `[3] Level2`, `[4] Level3`, `[5] Level4`, `[6] Level5` (Level 4's `NEXT LEVEL` loads `Level5` via `buildIndex + 1`).
 - `LevelSelect.unity`: 5 cards in a 3-over-2 grid (`Card_Level5`, `Par: 00:22`); `MainMenuController.KnownLevelIds` now includes `"Level5"` for Reset Saved Stars.
 
-## Milestone 10: Final Polish
-- Remaining: balance par times, extra decoration passes, and any additional levels combining pogo with Echo timing.
-
 ## Milestone 10: Final Stage — Level 6 ("Mastery of Time") [DONE]
-- `Assets/Scenes/Level6.unity` (`levelId = "Level6"`, `levelDisplayName = "Level 6: Mastery of Time"`, `parTimeSeconds = 30f`, `pogoUnlocked = true`, `5` Soul Flames):
-  1. **Upper-Left Start:** `Lever_Start` activating `MovingPlatform_1` across a bottom `Hazard_CursedVoid` pit (`SoulFlame_1`).
-  2. **Upper-Center:** `Hazard_Spikes` pogo pit (`SoulFlame_2`) into two `CrumblingPlatform` steps leading to the upper-middle anchor ledge before `SpectralGate_Mid` (`stayOpenOnceUnlocked = false`).
-  3. **Lower-Center Chamber:** Drop shaft to `PushableBlock_1` + `Plate_Chamber` (wired to `SpectralGate_Mid`), `SoulFlame_3`, and `TimeReversalZone_1` (`<<`) warping back up to the 4s Echo Ghost.
-  4. **Right Finale:** Final `Hazard_Spikes` pogo gap (`SoulFlame_4`) onto the exit platform with `SoulFlame_5`, `Plate_FinalA`, `Plate_FinalB`, and `ExitDoor` (`stayOpenOnceUnlocked = true`).
-- Build Settings (`0..7`): `MainMenu`, `LevelSelect`, `Level1`, `Level2`, `Level3`, `Level4`, `Level5`, `Level6` (Level 5's `NEXT LEVEL` loads `Level6`; `Level6` hides `NEXT LEVEL` and routes back to `LevelSelect`).
-- `LevelSelect.unity`: 6-card `2 × 3` grid (`Card_Level6`, `"Mastery of Time"`, `Par: 00:30`).
+- `Assets/Scenes/Level6.unity` (`levelId = "Level6"`, `levelDisplayName = "Level 6: Mastery of Time"`, `parTimeSeconds = 35f`, `pogoUnlocked = true`, `5` Soul Flames, `28 x 15.6` arena):
+  1. **Upper-Left Start:** `StartLedge` (`-12.2, +2.8`) with `Lever_Start` activating `MovingPlatform_1` (`-9.4..-6.2`) over `CursedVoid_Left` (`-10.4..-5.4`, `SoulFlame_1` at `(-7.8, +3.3)`).
+  2. **Center-Left Mandatory Pogo Climb:** `LowSpikeTerrace` (`+0.2` with `Spikes_Terrace`) requiring downward spike-pogo to reach `HighPogoLedge` (`+3.0`, `+2.8` higher, `SoulFlame_2`), across two `CrumblingPlatform` steps to `EchoAnchorLedge` (`+2.4`) before framed `SpectralGate_Mid` (`X = +5.0`, `GateCeilingColumn` above).
+  3. **Open Drop Shaft & Lower Chamber:** Unobstructed drop (`X = 1.2..2.8`) into `LowerChamberFloor` (`-4.2..+5.6`, `Y = -6.4`) with `PushableBlock_1`, `Plate_Chamber` (holding `SpectralGate_Mid` open), `SoulFlame_3`, `TimeReversalZone_1` (`<<`), and unclipped hint badge.
+  4. **Right Finale:** `TakeoffLip` (`+2.0`) across `3.1`-unit elevated `Spikes_FinalPogo` chasm (`SoulFlame_4`) requiring mid-gap spike-pogo onto `FinalExitPlatform` (`+2.6`, `SoulFlame_5`, `Echo_Plate_A`, `Echo_Plate_B`, `ExitDoor` with `stayOpenOnceUnlocked = true`).
+- Build Settings (`0..8`): `MainMenu`, `LevelSelect`, `IntroCutscene`, `Level1`–`Level6`.
+- `LevelSelect.unity`: 6-card `2 × 3` grid (`Card_Level6`, `"Mastery of Time"`, `Par: 00:35`).

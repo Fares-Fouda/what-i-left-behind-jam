@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/LevelSelect.unity
     guid: 10686efc121747d45848b0c185965eb0
   - enabled: 1
+    path: Assets/Scenes/IntroCutscene.unity
+    guid: 9faf4eab902090a47afd3da7d9c9abb6
+  - enabled: 1
     path: Assets/Scenes/Level1.unity
     guid: 66165bb37c970ee41aee7c0a5ba4dcc6
   - enabled: 1

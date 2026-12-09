@@ -81,11 +81,13 @@ namespace WhatILeftBehind
         public bool IsMusicPlaying => musicSource != null && musicSource.isPlaying;
         public float MusicVolumeNormalized => _musicVolumeMultiplier;
         public float SfxVolumeNormalized => _sfxVolumeMultiplier;
-        public float EffectiveMusicVolume => _musicVolumeMultiplier * musicVolume;
+        public float EffectiveMusicVolume => _musicVolumeMultiplier * musicVolume * (_isMusicDucked ? 0.5f : 1f);
         public float EffectiveSfxVolume => _sfxVolumeMultiplier * sfxVolume;
+        public bool IsMusicDucked => _isMusicDucked;
 
         private float _musicVolumeMultiplier = 1f;
         private float _sfxVolumeMultiplier = 1f;
+        private bool _isMusicDucked;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
@@ -139,8 +141,13 @@ namespace WhatILeftBehind
                 return;
             }
 
+            if (sceneName != "IntroCutscene" && _isMusicDucked)
+            {
+                _isMusicDucked = false;
+            }
+
             AudioClip targetClip = null;
-            if (sceneName == "MainMenu" || sceneName == "LevelSelect")
+            if (sceneName == "MainMenu" || sceneName == "LevelSelect" || sceneName == "IntroCutscene")
             {
                 targetClip = menuMusic;
             }
@@ -154,16 +161,30 @@ namespace WhatILeftBehind
                 return;
             }
 
-            // Do not restart gameplay or menu music when reloading the same scene (death / 'R' restart).
+            // Do not restart gameplay or menu music when reloading or transitioning across scenes sharing a track.
             if (musicSource.clip == targetClip && musicSource.isPlaying)
             {
+                musicSource.volume = EffectiveMusicVolume;
                 return;
             }
 
             musicSource.clip = targetClip;
-            musicSource.volume = _musicVolumeMultiplier * musicVolume;
+            musicSource.volume = EffectiveMusicVolume;
             musicSource.loop = true;
             musicSource.Play();
+        }
+
+        /// <summary>
+        /// Temporarily lowers music volume to 50% of the user's current MusicVolume during cutscene voice-overs.
+        /// </summary>
+        public void SetMusicDucking(bool ducked)
+        {
+            _isMusicDucked = ducked;
+            EnsureAudioSources();
+            if (musicSource != null)
+            {
+                musicSource.volume = EffectiveMusicVolume;
+            }
         }
 
         /// <summary>
@@ -175,7 +196,7 @@ namespace WhatILeftBehind
             EnsureAudioSources();
             if (musicSource != null)
             {
-                musicSource.volume = _musicVolumeMultiplier * musicVolume;
+                musicSource.volume = EffectiveMusicVolume;
             }
 
             PlayerPrefs.SetFloat(MusicVolumePrefKey, _musicVolumeMultiplier);
@@ -274,7 +295,7 @@ namespace WhatILeftBehind
 
             musicSource.loop = true;
             musicSource.playOnAwake = false;
-            musicSource.volume = _musicVolumeMultiplier * musicVolume;
+            musicSource.volume = EffectiveMusicVolume;
 
             sfxSource.loop = false;
             sfxSource.playOnAwake = false;

@@ -2529,7 +2529,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Par: 00:30'
+  m_text: 'Par: 00:18'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 0ca620084778acb4cbd721375b0fb24d, type: 2}
@@ -3279,7 +3279,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Par: 00:22'
+  m_text: 'Par: 00:10'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 0ca620084778acb4cbd721375b0fb24d, type: 2}
@@ -4411,7 +4411,7 @@ MonoBehaviour:
   levelCards:
   - levelId: Level1
     sceneName: Level1
-    buildIndex: 2
+    buildIndex: 3
     isUnlocked: 1
     cardButton: {fileID: 726650614}
     starImages:
@@ -4423,7 +4423,7 @@ MonoBehaviour:
     parTimeText: {fileID: 1116332563}
   - levelId: Level2
     sceneName: Level2
-    buildIndex: 3
+    buildIndex: 4
     isUnlocked: 1
     cardButton: {fileID: 618717201}
     starImages:
@@ -4435,7 +4435,7 @@ MonoBehaviour:
     parTimeText: {fileID: 832129169}
   - levelId: Level3
     sceneName: Level3
-    buildIndex: 4
+    buildIndex: 5
     isUnlocked: 1
     cardButton: {fileID: 1786802492}
     starImages:
@@ -4447,7 +4447,7 @@ MonoBehaviour:
     parTimeText: {fileID: 415335887}
   - levelId: Level4
     sceneName: Level4
-    buildIndex: 5
+    buildIndex: 6
     isUnlocked: 1
     cardButton: {fileID: 488495878}
     starImages:
@@ -4459,7 +4459,7 @@ MonoBehaviour:
     parTimeText: {fileID: 994102676}
   - levelId: Level5
     sceneName: Level5
-    buildIndex: 6
+    buildIndex: 7
     isUnlocked: 1
     cardButton: {fileID: 978635260}
     starImages:
@@ -4467,11 +4467,11 @@ MonoBehaviour:
     - {fileID: 529910290}
     - {fileID: 1747980399}
     bestTimeText: {fileID: 1720284595}
-    parTimeSeconds: 22
+    parTimeSeconds: 10
     parTimeText: {fileID: 1070456692}
   - levelId: Level6
     sceneName: Level6
-    buildIndex: 7
+    buildIndex: 8
     isUnlocked: 1
     cardButton: {fileID: 1693120938}
     starImages:
@@ -4479,7 +4479,7 @@ MonoBehaviour:
     - {fileID: 1352853879}
     - {fileID: 1343989754}
     bestTimeText: {fileID: 1687179759}
-    parTimeSeconds: 30
+    parTimeSeconds: 18
     parTimeText: {fileID: 811932001}
   starFilledSprite: {fileID: 21300000, guid: 683ebf6fc91fc4e49a0d4cd36e5a1a40, type: 3}
   starEmptySprite: {fileID: 21300000, guid: cf6ad68f4fc7adb4285fc4085e95ec93, type: 3}

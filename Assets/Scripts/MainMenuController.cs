@@ -18,6 +18,8 @@ namespace WhatILeftBehind
 
         [Header("Menu Buttons")]
         [SerializeField] private Button playButton;
+        [SerializeField] private Button levelSelectButton;
+        [SerializeField] private Button storyButton;
         [SerializeField] private Button howToPlayButton;
         [SerializeField] private Button settingsButton;
 
@@ -90,7 +92,20 @@ namespace WhatILeftBehind
 
             if (playButton != null)
             {
+                playButton.onClick.RemoveAllListeners();
                 playButton.onClick.AddListener(OnPlayClicked);
+            }
+
+            if (levelSelectButton != null)
+            {
+                levelSelectButton.onClick.RemoveAllListeners();
+                levelSelectButton.onClick.AddListener(OnLevelSelectClicked);
+            }
+
+            if (storyButton != null)
+            {
+                storyButton.onClick.RemoveAllListeners();
+                storyButton.onClick.AddListener(OnStoryClicked);
             }
 
             if (howToPlayButton != null)
@@ -122,6 +137,16 @@ namespace WhatILeftBehind
         public void OnPlayClicked()
         {
             SceneManager.LoadScene("LevelSelect");
+        }
+
+        public void OnLevelSelectClicked()
+        {
+            SceneManager.LoadScene("LevelSelect");
+        }
+
+        public void OnStoryClicked()
+        {
+            SceneManager.LoadScene("IntroCutscene");
         }
 
         public void OpenHowToPlay()
