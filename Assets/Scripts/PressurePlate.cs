@@ -37,15 +37,12 @@ namespace WhatILeftBehind
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!IsActorCollider(other))
-            {
-                return;
-            }
+            TryAddPresser(other);
+        }
 
-            if (_occupants.Add(other))
-            {
-                RefreshState();
-            }
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            TryAddPresser(other);
         }
 
         private void OnTriggerExit2D(Collider2D other)
@@ -56,9 +53,44 @@ namespace WhatILeftBehind
             }
         }
 
+        private void TryAddPresser(Collider2D other)
+        {
+            if (!IsValidPresser(other))
+            {
+                return;
+            }
+
+            if (_occupants.Add(other))
+            {
+                RefreshState();
+            }
+        }
+
+        private static bool IsValidPresser(Collider2D other)
+        {
+            if (other == null)
+            {
+                return false;
+            }
+
+            if (IsActorCollider(other))
+            {
+                return true;
+            }
+
+            return other.GetComponent<PushableBlock>() != null
+                || other.GetComponentInParent<PushableBlock>() != null;
+        }
+
         private void RefreshState()
         {
-            SetActiveState(_occupants.Count > 0);
+            bool wasActive = IsActive;
+            bool nowActive = _occupants.Count > 0;
+            SetActiveState(nowActive);
+            if (!wasActive && nowActive)
+            {
+                AudioManager.PlaySwitch();
+            }
         }
     }
 }

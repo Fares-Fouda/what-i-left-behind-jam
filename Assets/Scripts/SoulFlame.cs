@@ -79,6 +79,7 @@ namespace WhatILeftBehind
 
             _collected = true;
             GameSessionStats.RegisterFlameCollected();
+            AudioManager.PlaySoulFlame();
             SpawnBurstParticles();
             Destroy(gameObject);
         }

@@ -132,6 +132,8 @@ namespace WhatILeftBehind
             {
                 _animator.SetTrigger(DieHash);
             }
+
+            AudioManager.PlayDeath();
         }
 
         private void Awake()
@@ -332,6 +334,7 @@ namespace WhatILeftBehind
             if (_jumpBufferTimer > 0f && (_isGrounded || _coyoteTimer > 0f) && _jumpCooldownTimer <= 0f)
             {
                 _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, jumpForce);
+                AudioManager.PlayJump();
                 _jumpBufferTimer = 0f;
                 _coyoteTimer = 0f;
                 _jumpCooldownTimer = jumpCooldown;

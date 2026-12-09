@@ -88,7 +88,13 @@ namespace WhatILeftBehind
                 return;
             }
 
+            bool wasOpen = IsOpen;
             IsOpen = shouldBeOpen;
+            if (!forceVisualUpdate && !wasOpen && IsOpen)
+            {
+                AudioManager.PlaySwitch();
+            }
+
             if (doorRenderer != null)
             {
                 doorRenderer.color = IsOpen ? openColor : closedColor;
