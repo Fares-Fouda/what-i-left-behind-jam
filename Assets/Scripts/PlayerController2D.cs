@@ -25,8 +25,8 @@ namespace WhatILeftBehind
         [SerializeField] private float maxFallSpeed = 20f;
 
         [Header("Jump Feel")]
-        [SerializeField] private float coyoteTime = 0.08f;
-        [SerializeField] private float jumpBufferTime = 0.1f;
+        [SerializeField] private float coyoteTime = 0.12f;
+        [SerializeField] private float jumpBufferTime = 0.12f;
         [SerializeField] private float jumpCooldown = 0.12f;
 
         [Header("Ground Detection")]
@@ -355,7 +355,7 @@ namespace WhatILeftBehind
 
         private void ReadInput()
         {
-            if (!_controlsEnabled)
+            if (!_controlsEnabled || Time.timeScale <= 0f)
             {
                 _moveInput = 0f;
                 _isJumpHeld = false;
@@ -363,41 +363,16 @@ namespace WhatILeftBehind
                 return;
             }
 
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null)
-            {
-                _moveInput = 0f;
-                _isJumpHeld = false;
-                _pogoBufferTimer = 0f;
-                return;
-            }
+            _moveInput = GameInput.MoveX;
 
-            float left = (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) ? 1f : 0f;
-            float right = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) ? 1f : 0f;
-            _moveInput = right - left;
-
-            bool jumpPressed = keyboard.spaceKey.wasPressedThisFrame
-                || keyboard.wKey.wasPressedThisFrame
-                || keyboard.upArrowKey.wasPressedThisFrame;
-
-            if (jumpPressed)
+            if (GameInput.JumpPressed)
             {
                 _jumpBufferTimer = jumpBufferTime;
             }
 
-            _isJumpHeld = _simulatedJumpHoldTimer > 0f
-                || keyboard.spaceKey.isPressed
-                || keyboard.wKey.isPressed
-                || keyboard.upArrowKey.isPressed;
+            _isJumpHeld = _simulatedJumpHoldTimer > 0f || GameInput.JumpHeld;
 
-            bool downHeld = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
-            bool attackPressed = keyboard.jKey.wasPressedThisFrame
-                || keyboard.kKey.wasPressedThisFrame
-                || keyboard.zKey.wasPressedThisFrame
-                || keyboard.xKey.wasPressedThisFrame
-                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
-
-            if (pogoUnlocked && downHeld && attackPressed)
+            if (pogoUnlocked && GameInput.PogoPressed)
             {
                 _pogoBufferTimer = pogoBufferDuration;
             }

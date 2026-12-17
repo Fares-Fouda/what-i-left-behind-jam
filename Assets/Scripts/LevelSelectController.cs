@@ -38,6 +38,35 @@ namespace WhatILeftBehind
             }
 
             RefreshCards();
+            SelectFirstUnlockedCard();
+        }
+
+        private void Update()
+        {
+            if (GameInput.CancelPressed)
+            {
+                OnBackClicked();
+            }
+        }
+
+        private void SelectFirstUnlockedCard()
+        {
+            if (levelCards != null)
+            {
+                for (int i = 0; i < levelCards.Length; i++)
+                {
+                    if (levelCards[i] != null && levelCards[i].isUnlocked && levelCards[i].cardButton != null)
+                    {
+                        GameInput.SelectUIObject(levelCards[i].cardButton.gameObject);
+                        return;
+                    }
+                }
+            }
+
+            if (backButton != null)
+            {
+                GameInput.SelectUIObject(backButton.gameObject);
+            }
         }
 
         public void RefreshCards()

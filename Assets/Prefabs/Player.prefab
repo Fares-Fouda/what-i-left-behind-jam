@@ -215,8 +215,8 @@ MonoBehaviour:
   baseGravityScale: 3
   fallGravityMultiplier: 2.2
   maxFallSpeed: 20
-  coyoteTime: 0.08
-  jumpBufferTime: 0.1
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
   jumpCooldown: 0.12
   groundCheck: {fileID: 4848024099318212050}
   groundCheckSize: {x: 0.55, y: 0.18}

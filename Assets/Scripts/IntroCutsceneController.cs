@@ -68,18 +68,11 @@ namespace WhatILeftBehind
                 return;
             }
 
-            Keyboard kb = Keyboard.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            if (GameInput.CutsceneSkipPressed)
             {
                 SkipCutscene();
                 return;
             }
-
-            bool advanceKeyPressed = kb != null && (
-                kb.spaceKey.wasPressedThisFrame
-                || kb.rightArrowKey.wasPressedThisFrame
-                || kb.enterKey.wasPressedThisFrame
-                || kb.numpadEnterKey.wasPressedThisFrame);
 
             bool advanceClickPressed = false;
             Mouse mouse = Mouse.current;
@@ -88,7 +81,13 @@ namespace WhatILeftBehind
                 advanceClickPressed = !IsPointerOverSkipButton(mouse.position.ReadValue());
             }
 
-            if (advanceKeyPressed || advanceClickPressed)
+            Touchscreen touch = Touchscreen.current;
+            if (!advanceClickPressed && touch != null && touch.primaryTouch.press.wasPressedThisFrame)
+            {
+                advanceClickPressed = !IsPointerOverSkipButton(touch.primaryTouch.position.ReadValue());
+            }
+
+            if (GameInput.AdvancePressed || advanceClickPressed)
             {
                 AdvanceSlide();
             }

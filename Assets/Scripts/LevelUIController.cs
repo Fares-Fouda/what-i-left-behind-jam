@@ -97,10 +97,16 @@ namespace WhatILeftBehind
 
         public void ShowWinScreen(string displayName, int stars, float elapsedTime, float bestTime, int restarts, bool hasNextLevel, string threeStarGoalText = "", int collectedFlames = 0, int totalFlames = 0)
         {
+            GameInput.ClearTouchInputs();
             if (winScreenPanel != null)
             {
                 winScreenPanel.SetActive(true);
             }
+
+            GameObject defaultSelect = (hasNextLevel && nextLevelButton != null)
+                ? nextLevelButton.gameObject
+                : (replayButton != null ? replayButton.gameObject : null);
+            GameInput.SelectUIObject(defaultSelect);
 
             if (winLevelNameText != null)
             {

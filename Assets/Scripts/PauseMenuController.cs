@@ -1,7 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -30,6 +28,8 @@ namespace WhatILeftBehind
         [SerializeField] private Button resumeButton;
         [SerializeField] private Button restartButton;
         [SerializeField] private Button mainMenuButton;
+        [SerializeField] private Button touchModeButton;
+        [SerializeField] private TMP_Text touchModeButtonText;
 
         [Header("Scene References")]
         [SerializeField] private LevelReset levelReset;
@@ -46,6 +46,16 @@ namespace WhatILeftBehind
             }
         }
 
+        private void OnEnable()
+        {
+            GameInput.OnTouchModeChanged += HandleTouchModeChanged;
+        }
+
+        private void OnDisable()
+        {
+            GameInput.OnTouchModeChanged -= HandleTouchModeChanged;
+        }
+
         private void Start()
         {
             Time.timeScale = 1f;
@@ -58,6 +68,7 @@ namespace WhatILeftBehind
             }
 
             RefreshSlidersFromPrefs();
+            RefreshTouchModeLabel(GameInput.GetTouchControlsMode());
 
             if (musicVolumeSlider != null)
             {
@@ -97,16 +108,16 @@ namespace WhatILeftBehind
                 mainMenuButton.onClick.RemoveListener(ReturnToMainMenu);
                 mainMenuButton.onClick.AddListener(ReturnToMainMenu);
             }
+
+            if (touchModeButton != null)
+            {
+                touchModeButton.onClick.RemoveListener(OnTouchModeClicked);
+                touchModeButton.onClick.AddListener(OnTouchModeClicked);
+            }
         }
 
         private void Update()
         {
-            Keyboard kb = Keyboard.current;
-            if (kb == null || !kb.escapeKey.wasPressedThisFrame)
-            {
-                return;
-            }
-
             if (winScreenPanel != null && winScreenPanel.activeInHierarchy)
             {
                 return;
@@ -124,9 +135,12 @@ namespace WhatILeftBehind
 
             if (IsPaused)
             {
-                ResumeGame();
+                if (GameInput.PausePressed || GameInput.CancelPressed)
+                {
+                    ResumeGame();
+                }
             }
-            else
+            else if (GameInput.PausePressed)
             {
                 PauseGame();
             }
@@ -143,13 +157,20 @@ namespace WhatILeftBehind
 
         public void PauseGame()
         {
+            GameInput.ClearTouchInputs();
             RefreshSlidersFromPrefs();
+            RefreshTouchModeLabel(GameInput.GetTouchControlsMode());
             IsPaused = true;
             Time.timeScale = 0f;
 
             if (pausePanel != null)
             {
                 pausePanel.SetActive(true);
+            }
+
+            if (resumeButton != null)
+            {
+                GameInput.SelectUIObject(resumeButton.gameObject);
             }
         }
 
@@ -166,6 +187,7 @@ namespace WhatILeftBehind
 
         public void RestartLevel()
         {
+            GameInput.ClearTouchInputs();
             IsPaused = false;
             Time.timeScale = 1f;
 
@@ -199,6 +221,7 @@ namespace WhatILeftBehind
 
         public void ReturnToMainMenu()
         {
+            GameInput.ClearTouchInputs();
             IsPaused = false;
             Time.timeScale = 1f;
 
@@ -209,6 +232,25 @@ namespace WhatILeftBehind
 
             GameSessionStats.StopTimer();
             SceneManager.LoadScene("MainMenu");
+        }
+
+        private void OnTouchModeClicked()
+        {
+            int nextMode = GameInput.CycleTouchControlsMode();
+            RefreshTouchModeLabel(nextMode);
+        }
+
+        private void HandleTouchModeChanged(int mode)
+        {
+            RefreshTouchModeLabel(mode);
+        }
+
+        private void RefreshTouchModeLabel(int mode)
+        {
+            if (touchModeButtonText != null)
+            {
+                touchModeButtonText.text = GameInput.GetTouchModeLabel(mode);
+            }
         }
 
         private void RefreshSlidersFromPrefs()

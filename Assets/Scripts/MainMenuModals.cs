@@ -103,7 +103,16 @@ namespace WhatILeftBehind
             SyncBodyText();
             if (developerModal != null)
             {
-                developerModal.SetActive(!developerModal.activeSelf);
+                bool open = !developerModal.activeSelf;
+                developerModal.SetActive(open);
+                if (open && developerCloseButton != null)
+                {
+                    GameInput.SelectUIObject(developerCloseButton.gameObject);
+                }
+                else if (mainMenuController != null)
+                {
+                    mainMenuController.SelectDefaultButton();
+                }
             }
         }
 
@@ -122,7 +131,16 @@ namespace WhatILeftBehind
             SyncBodyText();
             if (creditsModal != null)
             {
-                creditsModal.SetActive(!creditsModal.activeSelf);
+                bool open = !creditsModal.activeSelf;
+                creditsModal.SetActive(open);
+                if (open && creditsCloseButton != null)
+                {
+                    GameInput.SelectUIObject(creditsCloseButton.gameObject);
+                }
+                else if (mainMenuController != null)
+                {
+                    mainMenuController.SelectDefaultButton();
+                }
             }
         }
 
@@ -136,6 +154,11 @@ namespace WhatILeftBehind
             if (creditsModal != null)
             {
                 creditsModal.SetActive(false);
+            }
+
+            if (mainMenuController != null)
+            {
+                mainMenuController.SelectDefaultButton();
             }
         }
 

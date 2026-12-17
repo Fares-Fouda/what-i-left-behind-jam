@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace WhatILeftBehind
@@ -34,13 +33,12 @@ namespace WhatILeftBehind
 
         private void Update()
         {
-            if (_isReloading || _inputLocked)
+            if (_isReloading || _inputLocked || Time.timeScale <= 0f)
             {
                 return;
             }
 
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+            if (GameInput.RestartPressed)
             {
                 ReloadCurrentScene();
                 return;
@@ -60,6 +58,7 @@ namespace WhatILeftBehind
             }
 
             _isReloading = true;
+            GameInput.ClearTouchInputs();
             GameSessionStats.RecordRestart();
 
             Scene activeScene = SceneManager.GetActiveScene();

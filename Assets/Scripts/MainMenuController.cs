@@ -38,11 +38,24 @@ namespace WhatILeftBehind
         [SerializeField] private TMP_Text sfxVolumeValueText;
         [SerializeField] private Button resetStarsButton;
         [SerializeField] private TMP_Text resetFeedbackText;
+        [SerializeField] private Button touchModeButton;
+        [SerializeField] private TMP_Text touchModeButtonText;
+
+        private void OnEnable()
+        {
+            GameInput.OnTouchModeChanged += HandleTouchModeChanged;
+        }
+
+        private void OnDisable()
+        {
+            GameInput.OnTouchModeChanged -= HandleTouchModeChanged;
+        }
 
         private void Start()
         {
             AudioManager.EnsureInstance();
             AudioListener.volume = 1f;
+            RefreshTouchModeLabel(GameInput.GetTouchControlsMode());
 
             float savedMusic = PlayerPrefs.GetFloat(MusicVolumePrefKey, 1f);
             Slider activeMusicSlider = musicVolumeSlider != null ? musicVolumeSlider : volumeSlider;
@@ -132,6 +145,45 @@ namespace WhatILeftBehind
             {
                 resetStarsButton.onClick.AddListener(OnResetStarsClicked);
             }
+
+            if (touchModeButton != null)
+            {
+                touchModeButton.onClick.RemoveListener(OnTouchModeClicked);
+                touchModeButton.onClick.AddListener(OnTouchModeClicked);
+            }
+
+            SelectDefaultButton();
+        }
+
+        private void Update()
+        {
+            if (!GameInput.CancelPressed)
+            {
+                return;
+            }
+
+            bool closedAny = (howToPlayPopup != null && howToPlayPopup.activeSelf)
+                || (settingsPopup != null && settingsPopup.activeSelf);
+
+            MainMenuModals modals = FindAnyObjectByType<MainMenuModals>();
+            if (modals != null && (modals.IsDeveloperModalOpen || modals.IsCreditsModalOpen))
+            {
+                modals.CloseModals();
+                closedAny = true;
+            }
+
+            if (closedAny)
+            {
+                ClosePopups();
+            }
+        }
+
+        public void SelectDefaultButton()
+        {
+            if (playButton != null)
+            {
+                GameInput.SelectUIObject(playButton.gameObject);
+            }
         }
 
         public void OnPlayClicked()
@@ -164,7 +216,16 @@ namespace WhatILeftBehind
 
             if (howToPlayPopup != null)
             {
-                howToPlayPopup.SetActive(!howToPlayPopup.activeSelf);
+                bool open = !howToPlayPopup.activeSelf;
+                howToPlayPopup.SetActive(open);
+                if (open && howToPlayCloseButton != null)
+                {
+                    GameInput.SelectUIObject(howToPlayCloseButton.gameObject);
+                }
+                else
+                {
+                    SelectDefaultButton();
+                }
             }
         }
 
@@ -186,9 +247,20 @@ namespace WhatILeftBehind
                 resetFeedbackText.text = string.Empty;
             }
 
+            RefreshTouchModeLabel(GameInput.GetTouchControlsMode());
+
             if (settingsPopup != null)
             {
-                settingsPopup.SetActive(!settingsPopup.activeSelf);
+                bool open = !settingsPopup.activeSelf;
+                settingsPopup.SetActive(open);
+                if (open && settingsCloseButton != null)
+                {
+                    GameInput.SelectUIObject(settingsCloseButton.gameObject);
+                }
+                else
+                {
+                    SelectDefaultButton();
+                }
             }
         }
 
@@ -202,6 +274,27 @@ namespace WhatILeftBehind
             if (settingsPopup != null)
             {
                 settingsPopup.SetActive(false);
+            }
+
+            SelectDefaultButton();
+        }
+
+        private void OnTouchModeClicked()
+        {
+            int nextMode = GameInput.CycleTouchControlsMode();
+            RefreshTouchModeLabel(nextMode);
+        }
+
+        private void HandleTouchModeChanged(int mode)
+        {
+            RefreshTouchModeLabel(mode);
+        }
+
+        private void RefreshTouchModeLabel(int mode)
+        {
+            if (touchModeButtonText != null)
+            {
+                touchModeButtonText.text = GameInput.GetTouchModeLabel(mode);
             }
         }
 
