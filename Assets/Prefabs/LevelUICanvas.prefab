@@ -817,7 +817,7 @@ GameObject:
   - component: {fileID: 3988264547313324057}
   - component: {fileID: 7257293243136259617}
   - component: {fileID: 402609023973062581}
-  - component: {fileID: 7891147986072704359}
+  - component: {fileID: 787801345194498240}
   m_Layer: 0
   m_Name: MobilePogoButton
   m_TagString: Untagged
@@ -883,7 +883,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7891147986072704359
+--- !u!114 &787801345194498240
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -892,7 +892,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1372882075534372106}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: bc82fccc7acf9ef43b10af359ea0567d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WhatILeftBehind.TouchActionButton
   action: 1
@@ -1396,7 +1396,7 @@ GameObject:
   - component: {fileID: 5062602624817332851}
   - component: {fileID: 9006523369541044317}
   - component: {fileID: 9180023977096235950}
-  - component: {fileID: 5243357896765579807}
+  - component: {fileID: 9208085182565608254}
   m_Layer: 0
   m_Name: MobileJumpButton
   m_TagString: Untagged
@@ -1462,7 +1462,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5243357896765579807
+--- !u!114 &9208085182565608254
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1471,7 +1471,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1957523573903785629}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: bc82fccc7acf9ef43b10af359ea0567d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WhatILeftBehind.TouchActionButton
   action: 0
@@ -2011,7 +2011,7 @@ GameObject:
   - component: {fileID: 2957934207435273543}
   - component: {fileID: 6110122146584162197}
   - component: {fileID: 9056377786255276194}
-  - component: {fileID: 3289151609080558096}
+  - component: {fileID: 3696103348618692898}
   m_Layer: 0
   m_Name: MovePad
   m_TagString: Untagged
@@ -2047,7 +2047,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2410083026653930905}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!114 &9056377786255276194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2061,7 +2061,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.004}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2078,7 +2078,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3289151609080558096
+--- !u!114 &3696103348618692898
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2087,7 +2087,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2410083026653930905}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 640d6a024fec03c4b8ee5ce1427d8859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WhatILeftBehind.TouchMovePad
   leftVisual: {fileID: 9104625522931217131}
@@ -3569,7 +3569,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -6578,7 +6578,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

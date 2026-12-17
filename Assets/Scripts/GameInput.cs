@@ -23,18 +23,32 @@ namespace WhatILeftBehind
         public const string TouchControlsModePrefKey = "TouchControlsMode"; // 0 = Auto, 1 = On, 2 = Off
         private const float StickDeadzone = 0.2f;
         private const float PogoDownThreshold = -0.5f;
+        private const float TouchPressLatchSeconds = 0.12f;
+        private const int TouchPressLatchMinFrames = 2;
 
         public static InputDeviceKind LastDevice { get; private set; } = InputDeviceKind.KeyboardMouse;
 
         public static event Action<InputDeviceKind> OnLastDeviceChanged;
         public static event Action<int> OnTouchModeChanged;
 
-        private static float _touchMoveX;
+        private static bool _touchMoveLeftHeld;
+        private static bool _touchMoveRightHeld;
         private static bool _touchJumpHeld;
-        private static int _touchJumpPressFrame = -1;
+        private static float _touchJumpPressLatchTimer;
+        private static int _touchJumpPressLatchFrames;
         private static bool _touchPogoHeld;
-        private static int _touchPogoPressFrame = -1;
+        private static float _touchPogoPressLatchTimer;
+        private static int _touchPogoPressLatchFrames;
         private static GameInputRunner _runner;
+
+        public static bool HasActiveTouchInput => _touchMoveLeftHeld
+            || _touchMoveRightHeld
+            || _touchJumpHeld
+            || _touchPogoHeld
+            || _touchJumpPressLatchTimer > 0f
+            || _touchJumpPressLatchFrames > 0
+            || _touchPogoPressLatchTimer > 0f
+            || _touchPogoPressLatchFrames > 0;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")]
@@ -137,7 +151,13 @@ namespace WhatILeftBehind
             get
             {
                 EnsureRunner();
-                float total = _touchMoveX;
+                float touchMoveX = (_touchMoveRightHeld ? 1f : 0f) - (_touchMoveLeftHeld ? 1f : 0f);
+                if (Mathf.Abs(touchMoveX) > 0.01f)
+                {
+                    return touchMoveX;
+                }
+
+                float total = 0f;
 
                 Keyboard kb = Keyboard.current;
                 if (kb != null)
@@ -201,7 +221,7 @@ namespace WhatILeftBehind
             get
             {
                 EnsureRunner();
-                if (_touchJumpPressFrame == Time.frameCount)
+                if (_touchJumpPressLatchTimer > 0f || _touchJumpPressLatchFrames > 0)
                 {
                     return true;
                 }
@@ -243,7 +263,7 @@ namespace WhatILeftBehind
             get
             {
                 EnsureRunner();
-                if (_touchPogoPressFrame == Time.frameCount)
+                if (_touchPogoPressLatchTimer > 0f || _touchPogoPressLatchFrames > 0)
                 {
                     return true;
                 }
@@ -394,10 +414,29 @@ namespace WhatILeftBehind
             }
         }
 
+        public static void SetTouchMoveLeftHeld(bool held)
+        {
+            _touchMoveLeftHeld = held;
+            if (held)
+            {
+                SetLastDevice(InputDeviceKind.Touch);
+            }
+        }
+
+        public static void SetTouchMoveRightHeld(bool held)
+        {
+            _touchMoveRightHeld = held;
+            if (held)
+            {
+                SetLastDevice(InputDeviceKind.Touch);
+            }
+        }
+
         public static void SetTouchMoveX(float value)
         {
-            _touchMoveX = Mathf.Clamp(value, -1f, 1f);
-            if (Mathf.Abs(_touchMoveX) > 0.01f)
+            _touchMoveLeftHeld = value < -0.01f;
+            _touchMoveRightHeld = value > 0.01f;
+            if (_touchMoveLeftHeld || _touchMoveRightHeld)
             {
                 SetLastDevice(InputDeviceKind.Touch);
             }
@@ -414,9 +453,16 @@ namespace WhatILeftBehind
 
         public static void TriggerTouchJumpPress()
         {
-            _touchJumpPressFrame = Time.frameCount;
+            _touchJumpPressLatchTimer = TouchPressLatchSeconds;
+            _touchJumpPressLatchFrames = TouchPressLatchMinFrames;
             _touchJumpHeld = true;
             SetLastDevice(InputDeviceKind.Touch);
+        }
+
+        public static void ConsumeTouchJumpPress()
+        {
+            _touchJumpPressLatchTimer = 0f;
+            _touchJumpPressLatchFrames = 0;
         }
 
         public static void SetTouchPogoHeld(bool held)
@@ -430,18 +476,51 @@ namespace WhatILeftBehind
 
         public static void TriggerTouchPogoPress()
         {
-            _touchPogoPressFrame = Time.frameCount;
+            _touchPogoPressLatchTimer = TouchPressLatchSeconds;
+            _touchPogoPressLatchFrames = TouchPressLatchMinFrames;
             _touchPogoHeld = true;
             SetLastDevice(InputDeviceKind.Touch);
         }
 
+        public static void ConsumeTouchPogoPress()
+        {
+            _touchPogoPressLatchTimer = 0f;
+            _touchPogoPressLatchFrames = 0;
+        }
+
         public static void ClearTouchInputs()
         {
-            _touchMoveX = 0f;
+            _touchMoveLeftHeld = false;
+            _touchMoveRightHeld = false;
             _touchJumpHeld = false;
-            _touchJumpPressFrame = -1;
+            _touchJumpPressLatchTimer = 0f;
+            _touchJumpPressLatchFrames = 0;
             _touchPogoHeld = false;
-            _touchPogoPressFrame = -1;
+            _touchPogoPressLatchTimer = 0f;
+            _touchPogoPressLatchFrames = 0;
+        }
+
+        internal static void TickTouchLatches(float dt)
+        {
+            if (_touchJumpPressLatchTimer > 0f)
+            {
+                _touchJumpPressLatchTimer = Mathf.Max(0f, _touchJumpPressLatchTimer - dt);
+            }
+
+            if (_touchJumpPressLatchFrames > 0)
+            {
+                _touchJumpPressLatchFrames--;
+            }
+
+            if (_touchPogoPressLatchTimer > 0f)
+            {
+                _touchPogoPressLatchTimer = Mathf.Max(0f, _touchPogoPressLatchTimer - dt);
+            }
+
+            if (_touchPogoPressLatchFrames > 0)
+            {
+                _touchPogoPressLatchFrames--;
+            }
         }
 
         public static void SelectUIObject(GameObject target)
@@ -469,7 +548,7 @@ namespace WhatILeftBehind
             }
 
             LastDevice = kind;
-            if (kind != InputDeviceKind.Touch)
+            if (kind != InputDeviceKind.Touch && GetTouchControlsMode() != 1 && !HasActiveTouchInput)
             {
                 ClearTouchInputs();
             }
@@ -479,11 +558,34 @@ namespace WhatILeftBehind
 
         internal static void PollActiveDevice()
         {
-            Touchscreen ts = Touchscreen.current;
-            if (ts != null && ts.primaryTouch.press.isPressed)
+            if (HasActiveTouchInput)
             {
                 SetLastDevice(InputDeviceKind.Touch);
                 return;
+            }
+
+            Touchscreen ts = Touchscreen.current;
+            if (ts != null)
+            {
+                bool anyTouch = ts.primaryTouch.press.isPressed;
+                if (!anyTouch)
+                {
+                    var touches = ts.touches;
+                    for (int i = 0; i < touches.Count; i++)
+                    {
+                        if (touches[i].press.isPressed)
+                        {
+                            anyTouch = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (anyTouch)
+                {
+                    SetLastDevice(InputDeviceKind.Touch);
+                    return;
+                }
             }
 
             Gamepad gp = Gamepad.current;
@@ -505,10 +607,7 @@ namespace WhatILeftBehind
             }
 
             Keyboard kb = Keyboard.current;
-            Mouse mouse = Mouse.current;
-            bool kbPressed = kb != null && kb.anyKey.wasPressedThisFrame;
-            bool mousePressed = mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame);
-            if (kbPressed || mousePressed)
+            if (kb != null && kb.anyKey.wasPressedThisFrame)
             {
                 SetLastDevice(InputDeviceKind.KeyboardMouse);
             }
@@ -532,6 +631,11 @@ namespace WhatILeftBehind
             GameInput.PollActiveDevice();
         }
 
+        private void LateUpdate()
+        {
+            GameInput.TickTouchLatches(Time.unscaledDeltaTime);
+        }
+
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             GameInput.ClearTouchInputs();
@@ -539,10 +643,12 @@ namespace WhatILeftBehind
 
         private void OnApplicationFocus(bool hasFocus)
         {
+#if !UNITY_WEBGL || UNITY_EDITOR
             if (!hasFocus)
             {
                 GameInput.ClearTouchInputs();
             }
+#endif
         }
 
         private void OnApplicationPause(bool pauseStatus)

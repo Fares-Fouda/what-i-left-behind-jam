@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace WhatILeftBehind
 {
@@ -368,6 +367,7 @@ namespace WhatILeftBehind
             if (GameInput.JumpPressed)
             {
                 _jumpBufferTimer = jumpBufferTime;
+                GameInput.ConsumeTouchJumpPress();
             }
 
             _isJumpHeld = _simulatedJumpHoldTimer > 0f || GameInput.JumpHeld;
@@ -375,6 +375,7 @@ namespace WhatILeftBehind
             if (pogoUnlocked && GameInput.PogoPressed)
             {
                 _pogoBufferTimer = pogoBufferDuration;
+                GameInput.ConsumeTouchPogoPress();
             }
         }
 
